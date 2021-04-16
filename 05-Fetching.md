@@ -47,9 +47,9 @@ export const ArticleIndex: React.FC = () => {
 
   return (
     <RecordIndex<Article>
+      ListItem={ArticleListItem}
       apiPath="articles"
       apiOptions={apiOptions}
-      ListItem={ArticleListItem}
     />
   );
 };
@@ -63,9 +63,9 @@ code ./src/interfaces/PagesProps.ts
 
 ```ts
 export interface RecordIndexProps<T> {
+  ListItem: React.FC<ListItemProps<T>>;
   apiPath: string;
   apiOptions: {};
-  ListItem: React.FC<ListItemProps<T>>;
 }
 ```
 
@@ -82,16 +82,16 @@ import { useFetch } from '../../hooks/useFetch';
 import { RecordList } from './List';
 
 export const RecordIndex = <T extends Record>({
+  ListItem,
   apiPath,
   apiOptions,
-  ListItem,
 }: RecordIndexProps<T>) => {
   const { records } = useFetch<T>(apiPath, apiOptions);
 
   return (
     <div className="page">
       <div className="content">
-        <RecordList<T> records={records} ListItem={ListItem} />
+        <RecordList<T> ListItem={ListItem} records={records} />
       </div>
     </div>
   );
@@ -108,8 +108,8 @@ code ./src/interfaces/PagesProps.ts
 ...
 
 export interface RecordListProps<T> {
-  records: T[];
   ListItem: React.FC<ListItemProps<T>>;
+  records: T[];
 }
 ```
 
@@ -125,8 +125,8 @@ import { RecordListProps } from '../../interfaces/PagesProps';
 import { usePage } from '../../contexts/Page';
 
 export const RecordList = <T extends Record>({
-  records,
   ListItem,
+  records,
 }: RecordListProps<T>) => {
   const { page } = usePage();
 

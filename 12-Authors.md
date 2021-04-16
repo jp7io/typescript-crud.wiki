@@ -26,10 +26,10 @@ export const AuthorIndex: React.FC = () => {
   return (
     <RecordIndex<Author>
       ListItem={AuthorListItem}
-      FormFields={AuthorFormFields}
       apiPath="authors"
       apiOptions={apiOptions}
       emptyRecord={emptyRecord}
+      FormFields={AuthorFormFields}
     />
   );
 };
