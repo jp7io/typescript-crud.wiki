@@ -188,8 +188,11 @@ code ./.env
 ```
 
 ```bash
-REACT_APP_API=http://localhost:4000
+REACT_APP_API=https://typescript-crud-api.herokuapp.com
+#REACT_APP_API=http://localhost:4000
 ```
+
+Obs.: To run the API locally checkout [TypeScript CRUD API](https://github.com/jp7internet/typescript-crud-api).
 
 #### Create useFetch
 
