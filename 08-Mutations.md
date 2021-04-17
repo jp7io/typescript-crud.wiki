@@ -91,18 +91,18 @@ import { Action } from '../hooks/useMutation';
 
 export interface RecordNewProps<T> {
   ...
-  create: Action;
+  create: Action<T>;
 }
 
 export interface RecordEditProps<T> {
   ...
-  update: Action;
-  remove: Action;
+  update: Action<T>;
+  remove: Action<T>;
 }
 
 export interface RecordFormProps<T> {
   ...
-  submitAction: Action;
+  submitAction: Action<T>;
 }
 
 ...
@@ -203,7 +203,7 @@ import { Action } from './useMutation';
 
 ...
 
-export const useForm = <T>(..., handleAction: Action) => {
+export const useForm = <T>(..., handleAction: Action<T>) => {
   ...
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>): void => {
@@ -226,20 +226,20 @@ code ./src/hooks/useMutation.ts
 import axios from 'axios';
 import { Record } from '../interfaces/RecordEntities';
 
-export type Action = (record?: any) => Promise<void>;
+export type Action<T> = (record: T) => Promise<void>;
 
 export const useMutation = <T extends Record>(path: string) => {
   const url = `${process.env.REACT_APP_API}/${path}`;
 
-  const create: Action = async (record: T) => {
+  const create: Action<T> = async (record: T) => {
     await axios.post(url, record);
   };
 
-  const update: Action = async (record: T) => {
+  const update: Action<T> = async (record: T) => {
     await axios.put(`${url}/${record.id}`, record);
   };
 
-  const remove: Action = async (record: T) => {
+  const remove: Action<T> = async (record: T) => {
     await axios.delete(`${url}/${record.id}`);
   };
 

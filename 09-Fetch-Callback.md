@@ -95,15 +95,15 @@ export const useMutation = <T extends Record>(
     };
   };
 
-  const create: Action = wrap(async (record: T) => {
+  const create: Action<T> = wrap(async (record: T) => {
     await axios.post(url, record);
   });
 
-  const update: Action = wrap(async (record: T) => {
+  const update: Action<T> = wrap(async (record: T) => {
     await axios.put(`${url}/${record.id}`, record);
   });
 
-  const remove: Action = wrap(async (record: T) => {
+  const remove: Action<T> = wrap(async (record: T) => {
     await axios.delete(`${url}/${record.id}`);
   });
 
