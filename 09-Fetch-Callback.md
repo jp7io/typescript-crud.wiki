@@ -62,7 +62,7 @@ export const RecordMutations = <T extends Record>({
   ...
   callback,
 }: RecordMutationsProps<T>) => {
-  const { ... } = useMutation<T>(apiPath, callback);
+  const { ... } = useMutation<T>(..., callback);
 
   return (
     ...
