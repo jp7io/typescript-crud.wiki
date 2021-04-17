@@ -85,8 +85,8 @@ export const useMutation = <T extends Record>(
 ) => {
   ...
 
-  const wrap = (fn: Function) => {
-    return async (record?: T) => {
+  const wrap = (fn: Action<T>) => {
+    return async (record: T) => {
       fn(record).then(() => {
         if (callback) {
           callback();

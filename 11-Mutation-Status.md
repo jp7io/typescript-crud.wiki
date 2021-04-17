@@ -173,8 +173,8 @@ export const useMutation = <...>(...) => {
 
   ...
 
-  const wrap = (fn: Function) => {
-    return async (record?: T) => {
+  const wrap = (fn: Action<T>) => {
+    return async (record: T) => {
       setProcesing(true);
       setSuccess(undefined);
       setError(undefined);
