@@ -186,7 +186,6 @@ export const useMutation = <...>(...) => {
           }
         })
         .catch((error: Error) => {
-          setProcesing(false);
           setSuccess(false);
           setError(error as AxiosError);
         })
