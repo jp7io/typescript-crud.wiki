@@ -4,6 +4,33 @@
 
 <img src="images/06-Forms-Components.png" width="50%" alt="Components">
 
+#### Create useForm hook
+
+```bash
+code ./src/hooks/useForm.ts
+```
+
+```ts
+import { useState } from 'react';
+
+export type IChangeElement =
+  | HTMLInputElement
+  | HTMLSelectElement
+  | HTMLTextAreaElement;
+
+export const useForm = <T>(initialState: T) => {
+  const [formState, setFormState] = useState<T>(initialState);
+
+  const handleChange = (event: React.ChangeEvent<IChangeElement>): void => {
+    const { tagName, name, value } = event.target;
+    const parsedValue = tagName === 'SELECT' && value === '' ? null : value;
+    setFormState({ ...formState, [name]: parsedValue });
+  };
+
+  return { formState, setFormState, handleChange };
+};
+```
+
 #### Add ArticleFormFields and emptyRecord to ArticleIndex
 
 ```bash
@@ -272,33 +299,6 @@ export const ArticleFormFields: React.FC<IProps> = ({
       </div>
     </div>
   );
-};
-```
-
-#### Create useForm hook
-
-```bash
-code ./src/hooks/useForm.ts
-```
-
-```ts
-import { useState } from 'react';
-
-export type IChangeElement =
-  | HTMLInputElement
-  | HTMLSelectElement
-  | HTMLTextAreaElement;
-
-export const useForm = <T>(initialState: T) => {
-  const [formState, setFormState] = useState<T>(initialState);
-
-  const handleChange = (event: React.ChangeEvent<IChangeElement>): void => {
-    const { tagName, name, value } = event.target;
-    const parsedValue = tagName === 'SELECT' && value === '' ? null : value;
-    setFormState({ ...formState, [name]: parsedValue });
-  };
-
-  return { formState, setFormState, handleChange };
 };
 ```
 

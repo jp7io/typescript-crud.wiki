@@ -4,6 +4,47 @@
 
 <img src="images/05-Fetching-Components.png" width="50%" alt="Components">
 
+#### Specify API URL
+
+```bash
+code ./.env
+```
+
+```bash
+REACT_APP_API=https://typescript-crud-api.herokuapp.com
+#REACT_APP_API=http://localhost:4000
+```
+
+Obs.: To run the API locally checkout [TypeScript CRUD API](https://github.com/jp7internet/typescript-crud-api).
+
+#### Create useFetch
+
+```bash
+code ./src/hooks/useFetch.ts
+```
+
+```ts
+import axios from 'axios';
+import { useState, useEffect } from 'react';
+import { Record } from '../interfaces/RecordEntities';
+
+export const useFetch = <T extends Record>(path: string, options?: {}) => {
+  const [records, setRecords] = useState<T[]>([]);
+
+  const url = `${process.env.REACT_APP_API}/${path}`;
+
+  useEffect(() => {
+    const callFetchFunction = async () => {
+        const res = await axios.get<T[]>(url, { params: options });
+        setRecords(res.data);
+    };
+    callFetchFunction();
+  }, [url, options]);
+
+  return { records };
+};
+```
+
 #### Add ArticleIndex to App
 
 ```bash
@@ -178,47 +219,6 @@ export const ArticleListItem: React.FC<IProps> = ({ record }) => {
       <div className="author">By {record.author?.name || 'Unknown'}</div>
     </div>
   );
-};
-```
-
-#### Specify API URL
-
-```bash
-code ./.env
-```
-
-```bash
-REACT_APP_API=https://typescript-crud-api.herokuapp.com
-#REACT_APP_API=http://localhost:4000
-```
-
-Obs.: To run the API locally checkout [TypeScript CRUD API](https://github.com/jp7internet/typescript-crud-api).
-
-#### Create useFetch
-
-```bash
-code ./src/hooks/useFetch.ts
-```
-
-```ts
-import axios from 'axios';
-import { useState, useEffect } from 'react';
-import { Record } from '../interfaces/RecordEntities';
-
-export const useFetch = <T extends Record>(path: string, options?: {}) => {
-  const [records, setRecords] = useState<T[]>([]);
-
-  const url = `${process.env.REACT_APP_API}/${path}`;
-
-  useEffect(() => {
-    const callFetchFunction = async () => {
-        const res = await axios.get<T[]>(url, { params: options });
-        setRecords(res.data);
-    };
-    callFetchFunction();
-  }, [url, options]);
-
-  return { records };
 };
 ```
 
