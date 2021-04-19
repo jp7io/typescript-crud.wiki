@@ -1,5 +1,9 @@
 # Interfaces
 
+#### Schema
+
+<img src="images/04-Interfaces-Schema.png" width="50%" alt="Schema">
+
 #### Create entities interfaces
 
 ```bash
