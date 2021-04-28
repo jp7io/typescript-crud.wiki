@@ -4,6 +4,71 @@
 
 <img src="images/09-Fetch-Callback-Components.png" width="50%" alt="Components">
 
+#### Add setVersion to useFetch
+
+```bash
+code ./src/hooks/useFetch.ts
+```
+
+```ts
+...
+
+export const useFetch = <...>(...) => {
+  ...
+  const [version, setVersion] = useState(+new Date());
+
+  ...
+
+  useEffect(() => {
+    ...
+  }, [..., version]);
+  return { ..., setVersion };
+};
+```
+
+#### Add callback to mutationsHook
+
+```bash
+code ./src/hooks/useMutation.ts
+```
+
+```ts
+...
+
+export const useMutation = <T extends Record>(
+  ...,
+  callback?: Function
+) => {
+  ...
+
+  const wrap = (fn: Action<T>) => {
+    return async (record: T) => {
+      fn(record).then(() => {
+        if (callback) {
+          callback();
+        }
+      });
+    };
+  };
+
+  const create: Action<T> = wrap(async (record: T) => {
+    await axios.post(url, record);
+  });
+
+  const update: Action<T> = wrap(async (record: T) => {
+    await axios.put(`${url}/${record.id}`, record);
+  });
+
+  const remove: Action<T> = wrap(async (record: T) => {
+    await axios.delete(`${url}/${record.id}`);
+  });
+
+  return {
+    ...
+  };
+};
+```
+
 #### Add setVersion to RecordIndex
 
 ```bash
@@ -68,72 +133,6 @@ export const RecordMutations = <T extends Record>({
     ...
   );
 };
-```
-
-#### Add callback to mutationsHook
-
-```bash
-code ./src/hooks/useMutation.ts
-```
-
-```ts
-....
-
-export const useMutation = <T extends Record>(
-  ...,
-  callback?: Function
-) => {
-  ...
-
-  const wrap = (fn: Action<T>) => {
-    return async (record: T) => {
-      fn(record).then(() => {
-        if (callback) {
-          callback();
-        }
-      });
-    };
-  };
-
-  const create: Action<T> = wrap(async (record: T) => {
-    await axios.post(url, record);
-  });
-
-  const update: Action<T> = wrap(async (record: T) => {
-    await axios.put(`${url}/${record.id}`, record);
-  });
-
-  const remove: Action<T> = wrap(async (record: T) => {
-    await axios.delete(`${url}/${record.id}`);
-  });
-
-  return {
-    ...
-  };
-};
-```
-
-#### Add setVersion to useFetch
-
-```bash
-code ./src/hooks/useFetch.ts
-```
-
-```ts
-...
-
-export const useFetch = <...>(...) => {
-  ...
-  const [version, setVersion] = useState(+new Date());
-
-  ...
-
-  useEffect(() => {
-    ...
-  }, [..., version]);
-  return { ..., setVersion };
-};
-
 ```
 
 #### Result

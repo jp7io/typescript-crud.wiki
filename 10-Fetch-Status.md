@@ -4,6 +4,41 @@
 
 <img src="images/10-Fetch-Status-Components.png" width="50%" alt="Components">
 
+#### Add loading and error to useFetch hook
+
+```bash
+code ./src/hooks/useFetch.ts
+```
+
+```ts
+import ..., { AxiosError } from 'axios';
+...
+
+export const useFetch = <...>(...) => {
+  ...
+  const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<AxiosError>();
+
+  ...
+
+  useEffect(() => {
+    const callFetchFunction = async () => {
+      setLoading(true);
+      try {
+        const res = await axios.get<T[]>(url, { params: options });
+        setRecords(res.data);
+      } catch (e) {
+        setError(e as AxiosError);
+      }
+      setLoading(false);
+    };
+    callFetchFunction();
+  }, [url, options, version]);
+
+  return { ..., loading, error };
+};
+```
+
 #### Add loading and error to RecordIndex
 
 ```bash
@@ -147,41 +182,6 @@ export const RecordError: React.FC<IProps> = ({ error }: IProps) => {
         ))}
     </div>
   );
-};
-```
-
-#### Add loading and error to useFetch hook
-
-```bash
-code ./src/hooks/useFetch.ts
-```
-
-```ts
-import ..., { AxiosError } from 'axios';
-...
-
-export const useFetch = <...>(...) => {
-  ...
-  const [loading, setLoading] = useState<boolean>(false);
-  const [error, setError] = useState<AxiosError>();
-
-  ...
-
-  useEffect(() => {
-    const callFetchFunction = async () => {
-      setLoading(true);
-      try {
-        const res = await axios.get<T[]>(url, { params: options });
-        setRecords(res.data);
-      } catch (e) {
-        setError(e as AxiosError);
-      }
-      setLoading(false);
-    };
-    callFetchFunction();
-  }, [url, options, version]);
-
-  return { ..., loading, error };
 };
 ```
 

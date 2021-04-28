@@ -4,6 +4,58 @@
 
 <img src="images/11-Mutation-Status-Components.png" width="50%" alt="Components">
 
+#### Add processing, success and error to useMutation hook
+
+```bash
+code ./src/hooks/useMutation.ts
+```
+
+```ts
+import { useState } from 'react';
+import ..., { AxiosError } from 'axios';
+...
+
+export const useMutation = <...>(...) => {
+  const [processing, setProcesing] = useState<boolean>(false);
+  const [success, setSuccess] = useState<boolean>();
+  const [error, setError] = useState<AxiosError>();
+
+  ...
+
+  const wrap = (fn: Action<T>) => {
+    return async (record: T) => {
+      setProcesing(true);
+      setSuccess(undefined);
+      setError(undefined);
+      fn(record)
+        .then(() => {
+          setSuccess(true);
+          if (callback) {
+            callback();
+          }
+        })
+        .catch((error: Error) => {
+          setSuccess(false);
+          setError(error as AxiosError);
+        })
+        .finally(() => {
+          setProcesing(false);
+        });
+    };
+  };
+
+  ...
+
+  return {
+    ...
+    processing,
+    success,
+    error,
+    setError,
+  };
+};
+```
+
 #### Add Processing, Success And Error to RecordMutations
 
 ```bash
@@ -152,58 +204,6 @@ export const RecordForm = <T extends Record>({
   return (
     ...
   );
-};
-```
-
-#### Add processing, success and error to useMutation hook
-
-```bash
-code ./src/hooks/useMutation.ts
-```
-
-```ts
-import { useState } from 'react';
-import ..., { AxiosError } from 'axios';
-...
-
-export const useMutation = <...>(...) => {
-  const [processing, setProcesing] = useState<boolean>(false);
-  const [success, setSuccess] = useState<boolean>();
-  const [error, setError] = useState<AxiosError>();
-
-  ...
-
-  const wrap = (fn: Action<T>) => {
-    return async (record: T) => {
-      setProcesing(true);
-      setSuccess(undefined);
-      setError(undefined);
-      fn(record)
-        .then(() => {
-          setSuccess(true);
-          if (callback) {
-            callback();
-          }
-        })
-        .catch((error: Error) => {
-          setSuccess(false);
-          setError(error as AxiosError);
-        })
-        .finally(() => {
-          setProcesing(false);
-        });
-    };
-  };
-
-  ...
-
-  return {
-    ...
-    processing,
-    success,
-    error,
-    setError,
-  };
 };
 ```
 
