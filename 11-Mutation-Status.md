@@ -207,6 +207,41 @@ export const RecordForm = <T extends Record>({
 };
 ```
 
+#### Add Validations to RecordError
+
+```bash
+code ./src/components/RecordError.tsx
+```
+
+```tsx
+...
+import { ValidationError } from 'class-validator';
+
+...
+
+export const RecordError: React.FC<...> = (...) => {
+  const validationErrors = error?.response?.data
+    ?.validation as ValidationError[];
+
+  return (
+    <div className="error">
+      ...
+      {validationErrors &&
+        validationErrors.map((error, errorKey) => (
+          <ul key={errorKey}>
+            {error.constraints &&
+              Object.values(
+                error.constraints
+              ).map((constraint, constraintKey) => (
+                <li key={constraintKey}>{constraint}</li>
+              ))}
+          </ul>
+        ))}
+    </div>
+  );
+};
+```
+
 #### Result
 
 <img src="images/11-Mutation-Status-Result.png" width="50%" alt="Result">
