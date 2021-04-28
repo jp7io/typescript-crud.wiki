@@ -127,12 +127,10 @@ interface IProps {
   text: string;
 }
 
-export const Status: React.FC<IProps> = ({ text }: IProps) => {
+export const Status: React.FC<IProps> = ({ text }) => {
   return (
-    <div>
-      <div className="status">
-        <span className="status-text">{text}</span>
-      </div>
+    <div className="status">
+      <span className="status-text">{text}</span>
     </div>
   );
 };
@@ -152,7 +150,7 @@ interface IProps {
   error: AxiosError;
 }
 
-export const RecordError: React.FC<IProps> = ({ error }: IProps) => {
+export const RecordError: React.FC<IProps> = ({ error }) => {
   const validationErrors = error?.response?.data
     ?.validation as ValidationError[];
 
