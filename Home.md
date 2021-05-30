@@ -4,7 +4,7 @@
 
 * GitHub: https://github.com/jp7internet/typescript-crud
 * Screenshots: https://github.com/jp7internet/typescript-crud/wiki/Screenshots
-* Screencast: TODO
+* Screencast: https://www.youtube.com/watch?v=s_8LWKFSZeY (Portuguese)
 
 ####  Live Demo
 
