@@ -33,7 +33,7 @@ mkdir ./src/pages
 #### Add axios
 
 ```bash
-yarn add axios @types/axios class-validator
+yarn add axios class-validator
 ```
 
 #### Cleanup index.html
