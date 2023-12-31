@@ -2,13 +2,13 @@
 
 ####  A guide to build a TypeScript CRUD (Frontend) with React.
 
-* GitHub: https://github.com/jp7internet/typescript-crud
-* Screenshots: https://github.com/jp7internet/typescript-crud/wiki/Screenshots
+* GitHub: https://github.com/jp7io/typescript-crud
+* Screenshots: https://github.com/jp7io/typescript-crud/wiki/Screenshots
 * Screencast: https://www.youtube.com/watch?v=s_8LWKFSZeY (Portuguese)
 
 ####  Live Demo
 
-* GitHub Pages: https://jp7internet.github.io/typescript-crud
+* GitHub Pages: https://jp7io.github.io/typescript-crud
 
 ####  Step-by-Step Tutorial
 
@@ -29,5 +29,5 @@
 
 ####  TypeScript CRUD API (Backend)
 
-* GitHub: https://github.com/jp7internet/typescript-crud-api
+* GitHub: https://github.com/jp7io/typescript-crud-api
 * Heroku: https://typescript-crud-api.herokuapp.com
